@@ -5,10 +5,11 @@ from io import BytesIO
 
 import numpy as np
 import tensorflow as tf
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, redirect, render_template, request, session, url_for
 from PIL import Image
 
 from conjunctiva import extract_pink_conjunctiva, has_detectable_eye
+from auth import authenticate, login_required
 
 ROOT = Path(__file__).resolve().parent
 MODEL_PATH = ROOT / "best_resnet50_finetuned.keras"
@@ -16,6 +17,7 @@ IMAGE_SIZE = (224, 224)
 MAX_UPLOAD_BYTES = 12 * 1024 * 1024
 
 app = Flask(__name__, static_folder="static", template_folder="templates")
+app.secret_key = os.getenv("FLASK_SECRET_KEY", "change-this-secret-key")
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES
 model = tf.keras.models.load_model(MODEL_PATH, compile=False)
 
@@ -68,11 +70,44 @@ def image_data_url(image: Image.Image) -> str:
 
 
 @app.get("/")
+@login_required
 def index():
     return render_template("index.html")
 
 
+@app.get("/login")
+def login():
+    if "user_id" in session:
+        return redirect(url_for("index"))
+    return render_template("login.html")
+
+
+@app.post("/api/auth/login")
+def login_api():
+    user_id = request.form.get("user_id", "").strip()
+    password = request.form.get("password", "")
+    if not user_id or len(user_id) > 100:
+        return jsonify({"error": "Enter a valid user ID."}), 400
+    try:
+        valid = authenticate(user_id, password)
+    except Exception:
+        app.logger.exception("MySQL authentication failed")
+        return jsonify({"error": "Could not connect to the MySQL database."}), 503
+    if not valid:
+        return jsonify({"error": "Invalid user ID or password."}), 401
+    session.clear()
+    session["user_id"] = user_id
+    return jsonify({"status": "ok", "redirect": url_for("index")})
+
+
+@app.post("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("login"))
+
+
 @app.post("/api/analyze")
+@login_required
 def analyze():
     upload = request.files.get("image")
     input_source = request.form.get("input_source", "manual upload")

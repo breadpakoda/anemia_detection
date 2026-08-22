@@ -13,6 +13,22 @@ python app.py
 
 Open `http://localhost:5000`. To test from a phone on the same Wi-Fi, run `ipconfig`, then open `http://YOUR-PC-IP:5000` on the phone. Allow the firewall prompt for Python if Windows asks.
 
+## MySQL login setup
+
+The app uses MySQL database `anemia` and creates the `users` table automatically. Start MySQL, then configure these environment variables before running the app:
+
+```powershell
+$env:MYSQL_HOST = "localhost"
+$env:MYSQL_PORT = "3306"
+$env:MYSQL_USER = "root"
+$env:MYSQL_PASSWORD = "12345"
+$env:MYSQL_DATABASE = "anemia"
+$env:FLASK_SECRET_KEY = "replace-with-a-long-random-value"
+python app.py
+```
+
+Users enter their own user ID. The requested password is `12345`; passwords are stored as hashes, never as plain text. Each first login creates a user row in `anemia.users`.
+
 ## Vercel deployment
 
 The repository includes `vercel.json`, `api/index.py`, and `.vercelignore` for a Flask deployment. From the project directory, install the Vercel CLI, log in, and deploy:

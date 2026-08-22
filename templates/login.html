@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d2b">
+  <link rel="stylesheet" href="/static/styles.css">
+  <title>ClearSight | Login</title>
+</head>
+<body>
+  <main class="app-shell auth-shell">
+    <header class="topbar"><div class="brand-mark">CS</div><div><p class="eyebrow">PRIVATE HEALTH SCREEN</p><h1>ClearSight</h1></div></header>
+    <section class="auth-panel">
+      <p class="eyebrow accent">WELCOME BACK</p>
+      <h2>Sign in to continue.</h2>
+      <p class="lede">Use your user ID to access your private screening session.</p>
+      <form id="login-form">
+        <label for="user-id">User ID</label>
+        <input id="user-id" name="user_id" type="text" maxlength="100" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" value="12345" autocomplete="current-password" required>
+        <button class="primary-button" type="submit"><span>Log in</span><i>↗</i></button>
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+      </form>
+      <p class="hint">Your first login creates your user ID in the anemia database. Password: 12345.</p>
+    </section>
+  </main>
+  <script src="/static/auth.js" defer></script>
+</body>
+</html>

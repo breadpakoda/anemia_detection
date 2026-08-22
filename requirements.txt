@@ -5,3 +5,4 @@ tensorflow==2.20.0
 opencv-python-headless>=4.8,<5
 cryptography>=42,<47
 gunicorn==23.0.0
+mysql-connector-python==9.4.0
