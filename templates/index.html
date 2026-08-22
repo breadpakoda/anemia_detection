@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102d2b">
+  <meta name="description" content="A private eye-photo screening companion for anemia risk.">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="stylesheet" href="/static/styles.css">
+  <title>ClearSight | Eye screen</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar"><div class="brand-mark">CS</div><div><p class="eyebrow">PRIVATE HEALTH SCREEN</p><h1>ClearSight</h1></div><span class="secure-pill">ON DEVICE CAMERA</span></header>
+    <section class="intro"><p class="eyebrow accent">ANEMIA PRE-CHECK</p><h2>A calm first read<br>from your eye.</h2><p class="lede">Take a well-lit photo of the inside of your lower eyelid. ClearSight estimates whether a blood test may be worth discussing.</p></section>
+    <section class="capture-panel">
+      <div class="step-label"><span>01</span><strong>Capture your eye</strong><small>Keep the camera level and steady</small></div>
+      <div class="guide-frame"><div class="guide-corner top-left"></div><div class="guide-corner top-right"></div><div class="guide-corner bottom-left"></div><div class="guide-corner bottom-right"></div><div class="guide-copy"><span class="eye-symbol">◌</span><b>Lower eyelid</b><small>One eye anywhere in the frame</small></div><img id="preview" alt="Selected eye photo preview" hidden></div>
+      <input id="camera-input" type="file" accept="image/*" capture="user" hidden>
+      <input id="upload-input" type="file" accept="image/*" hidden>
+      <div class="capture-actions">
+        <button id="capture-button" class="primary-button" type="button"><span>Take an eye photo</span><i>↗</i></button>
+        <button id="upload-button" class="secondary-button" type="button">Upload a photo</button>
+      </div>
+      <p class="hint">Use natural light. No flash. Remove glasses.</p>
+    </section>
+    <section id="result" class="result-panel" hidden></section>
+    <section class="how-panel"><div><p class="eyebrow">BEFORE YOU BEGIN</p><h3>Three things make a better read.</h3></div><div class="tips"><div><span>01</span><p>Face a window, not a bright lamp.</p></div><div><span>02</span><p>Hold the phone 15–20 cm away.</p></div><div><span>03</span><p>Look up gently; keep the eye relaxed.</p></div></div></section>
+    <footer><span>ClearSight is a screening aid, not a diagnosis.</span><span>Results should be confirmed with a clinician and a blood test.</span></footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
