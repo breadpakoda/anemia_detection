@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 from base64 import b64encode
 from io import BytesIO
 
@@ -92,14 +93,17 @@ def analyze():
 
     extracted = extract_pink_conjunctiva(image)
     probability = predict(extracted.image)
-    test_threshold = 0.50
+    test_threshold = 0.65
     trust = max(0, min(100, round((1 - abs(probability - 0.5) * 0.35) * 100)))
-    needs_test = probability >= test_threshold
+    anemia_detected = probability < test_threshold
+    needs_test = anemia_detected
     return jsonify({
         "status": "complete",
         "input_source": input_source,
         "probability": round(probability, 4),
         "anemia_likelihood": round(probability * 100, 1),
+        "threshold": test_threshold,
+        "anemia_detected": anemia_detected,
         "trust_score": trust,
         "needs_blood_test": needs_test,
         "quality": {"usable": True, "issues": []},
@@ -120,4 +124,5 @@ def too_large(_error):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=False)
+    ssl_context = os.getenv("CLEARSIGHT_SSL_CONTEXT", "adhoc")
+    app.run(host="0.0.0.0", port=5000, debug=False, ssl_context=ssl_context)

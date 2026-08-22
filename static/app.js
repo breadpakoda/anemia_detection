@@ -31,7 +31,7 @@ async function analyzeFile(file, inputSource) {
   } finally {
     captureButton.disabled = false;
     uploadButton.disabled = false;
-    captureButton.querySelector('span').textContent = 'Take another photo';
+    captureButton.querySelector('span').textContent = 'Take picture from camera';
   }
 }
 
