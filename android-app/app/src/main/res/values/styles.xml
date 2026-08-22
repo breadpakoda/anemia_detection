@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.ClearSight" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#EF744F</item>
+        <item name="android:navigationBarColor">#102D2B</item>
+    </style>
+</resources>

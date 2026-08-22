@@ -1,0 +1,11 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F6F4EF">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CLEARSIGHT" android:textColor="#EF744F" android:textStyle="bold" android:textSize="12sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Anemia pre-check" android:textColor="#102D2B" android:textSize="30sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Capture the inside of your lower eyelid." android:textColor="#60716B" android:textSize="16sp" />
+        <ImageView android:id="@+id/preview" android:layout_width="match_parent" android:layout_height="280dp" android:layout_marginTop="22dp" android:background="#183F3B" android:scaleType="centerInside" android:contentDescription="Eye photo preview" />
+        <Button android:id="@+id/cameraButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Take picture from camera" />
+        <Button android:id="@+id/uploadButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Upload photo" />
+        <TextView android:id="@+id/result" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:textColor="#102D2B" android:textSize="18sp" android:padding="16dp" />
+    </LinearLayout>
+</ScrollView>
