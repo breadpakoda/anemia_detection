@@ -7,6 +7,11 @@ android {
     namespace = "com.clearsight.screen"
     compileSdk = 35
 
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
     defaultConfig {
         applicationId = "com.clearsight.screen"
         minSdk = 26
@@ -16,6 +21,10 @@ android {
     }
 
     buildFeatures { viewBinding = true }
+}
+
+kotlin {
+    jvmToolchain(17)
 }
 
 dependencies {
