@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.git/
+test.py
+a.jpeg
+a_conjunctiva.png
+image.png
+Screenshot *.png
+best_resnet50_finetuned.tflite
+best_resnet50_finetuned_float16.tflite
